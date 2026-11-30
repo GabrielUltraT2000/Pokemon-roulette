@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Pokémon Roulette",
+    "slug": "pokemon-roulette",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#10131f"
+    },
+    "android": {
+      "package": "com.gabe.pokemonroulette"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d067151c-2737-4904-8295-cec7f8660f5b"
+      }
+    }
+  }
+}

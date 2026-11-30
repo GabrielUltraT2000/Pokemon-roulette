@@ -1,0 +1,13 @@
+meta {
+  name: Listar Pokémon
+  type: http
+  seq: 2
+}
+get {
+  url: {{baseUrl}}/api/pokemon?limit=20&offset=0
+  body: none
+  auth: none
+}
+headers {
+  x-api-key: {{apiKey}}
+}

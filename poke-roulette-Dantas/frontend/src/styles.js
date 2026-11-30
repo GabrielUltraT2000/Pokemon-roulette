@@ -1,0 +1,36 @@
+import {StyleSheet} from 'react-native';
+export const colors={background:'#F0F7FF',blue:'#28578C',dark:'#20354D',grass:'#A7D99A',fire:'#FFB69B',water:'#A3D8F4'};
+export function typeColor(type){return ({planta:colors.grass,grass:colors.grass,fogo:colors.fire,fire:colors.fire,'água':colors.water,water:colors.water,venenoso:'#D5B3E8',poison:'#D5B3E8'})[String(type).toLowerCase()]||'#DDE5ED';}
+export const styles=StyleSheet.create({
+  container:{flex:1,backgroundColor:colors.background},
+  background:{...StyleSheet.absoluteFillObject,width:'100%',height:'100%',opacity:0.9},
+  main:{flexGrow:1,alignItems:'center',justifyContent:'center',padding:20,paddingVertical:35},
+  logo:{width:'90%',maxWidth:400,height:140,marginBottom:30},
+  wheel:{justifyContent:'center',alignItems:'center',marginVertical:20},
+  spinButton:{position:'absolute',width:86,height:86,borderRadius:43,backgroundColor:colors.blue,borderWidth:4,borderColor:'white',justifyContent:'center',alignItems:'center',elevation:6,zIndex:5},
+  pointer:{position:'absolute',right:-12,top:'50%',marginTop:-15,width:0,height:0,borderTopWidth:15,borderBottomWidth:15,borderRightWidth:30,borderTopColor:'transparent',borderBottomColor:'transparent',borderRightColor:'#E54848',zIndex:10},
+  bottomButtons:{width:'85%',maxWidth:350,marginTop:25},
+  button:{backgroundColor:colors.blue,paddingVertical:15,paddingHorizontal:20,borderRadius:12,alignItems:'center',marginTop:12,width:'100%'},
+  buttonText:{color:'white',fontWeight:'bold',fontSize:16},
+  overlay:{flex:1,backgroundColor:'rgba(0,0,0,0.55)',justifyContent:'center',alignItems:'center',padding:20},
+  modalCard:{width:'100%',maxWidth:500,maxHeight:'90%',backgroundColor:colors.background,borderRadius:24,padding:20},
+  modalContent:{alignItems:'center',paddingBottom:10},
+  heading:{fontSize:24,fontWeight:'900',color:colors.blue,textAlign:'center',marginVertical:12},
+  resultImage:{width:170,height:170,resizeMode:'contain'},
+  pokemonName:{fontSize:28,fontWeight:'900',color:colors.dark,textTransform:'capitalize'},
+  region:{color:'#60758B',fontSize:12,textAlign:'center'},
+  types:{flexDirection:'row',flexWrap:'wrap',justifyContent:'center',marginVertical:10},
+  tag:{paddingHorizontal:14,paddingVertical:7,borderRadius:20,margin:4,color:colors.dark,fontWeight:'bold'},
+  sectionTitle:{fontSize:19,fontWeight:'bold',color:colors.blue,marginTop:20,marginBottom:8},
+  description:{color:colors.dark,fontSize:14,lineHeight:21,textAlign:'center',marginBottom:8},
+  evolutionRow:{flexDirection:'row',width:'100%',justifyContent:'space-around'},
+  evolution:{flex:1,alignItems:'center'},
+  evolutionImage:{width:65,height:65,resizeMode:'contain'},
+  evolutionName:{color:colors.dark,fontSize:12,fontWeight:'bold'},
+  listPage:{flex:1,backgroundColor:colors.background,padding:20},
+  listItem:{flexDirection:'row',alignItems:'center',backgroundColor:'white',padding:12,borderRadius:12,marginTop:10},
+  smallImage:{width:60,height:60,resizeMode:'contain',marginRight:12},
+  itemName:{color:colors.dark,fontSize:17,fontWeight:'bold'},
+  remove:{color:'#D33B3B',fontWeight:'bold',padding:8},
+  error:{color:'#C62828',textAlign:'center',marginVertical:10}
+});

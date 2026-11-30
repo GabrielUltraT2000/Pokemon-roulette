@@ -1,0 +1,401 @@
+TRABALHO POR 
+GABRIEL DANTAS DE ALENCAR
+JOÃO PEDRO FERNANDES
+THALES 
+
+# Pokémon Roulette
+
+## 1. Sobre o projeto
+
+O Pokémon Roulette é um aplicativo desenvolvido como projeto escolar, cujo objetivo é sortear um dos 12 Pokémon iniciais das quatro primeiras gerações da franquia Pokémon.
+
+O aplicativo apresenta informações sobre os Pokémon sorteados, incluindo tipos, regiões, descrições, evoluções e curiosidades. Também permite consultar o histórico de sorteios e salvar Pokémon em uma coleção.
+
+O projeto possui uma API REST própria e um banco de dados SQLite, sem depender da PokéAPI.
+
+## 2. Desenvolvedores
+
+- Gabriel Dantas de Alencar
+- João Pedro Fernandes
+- Thales
+
+## 3. Tecnologias utilizadas
+
+**Frontend:**
+- JavaScript e JSX
+- React Native
+- React Native Web
+- Expo SDK 52
+- React Native SVG
+- Animated
+- Fetch API
+
+**Backend:**
+- Node.js
+- Express.js
+- Better SQLite3
+- Dotenv
+- CORS
+- Nodemon
+
+**Banco de dados:**
+- SQLite
+- SQL
+
+**Ferramentas adicionais:**
+- Visual Studio Code
+- Bruno
+- NPM e NPX
+- Expo Go
+- EAS Build
+- Paint 3D
+- Paint.NET
+
+## 4. Pré-requisitos
+
+Antes de executar o projeto, recomenda-se instalar:
+
+- Node.js versão 24.x
+- NPM
+- Visual Studio Code
+- Bruno (para testes da API)
+- Extensão SQLite Viewer para VS Code (opcional)
+- Expo Go compatível com o SDK 52 (opcional, para testes no celular)
+
+É necessária uma conexão com a internet para realizar a instalação inicial das dependências.
+
+## 5. Instalação do backend
+
+Abra o projeto no Visual Studio Code ou no Prompt de Comando.
+
+Acesse a pasta do backend:
+
+```cmd
+cd backend
+```
+
+Instale as dependências:
+
+```cmd
+npm ci
+```
+
+Caso ocorra um erro de compilação relacionado ao Better SQLite3, pode-se tentar a seguinte versão:
+
+```cmd
+npm install better-sqlite3@12.4.1
+```
+
+Essa alternativa modifica os arquivos de dependências do projeto. Caso o problema persista, poderá ser necessária a instalação do Visual Studio Build Tools com suporte a C++.
+
+Para verificar o funcionamento do SQLite:
+
+```cmd
+node -e "const db = require('better-sqlite3')(':memory:'); console.log('SQLite funcionando!'); db.close();"
+```
+
+Caso o arquivo `.env` não exista, crie-o a partir do arquivo de exemplo:
+
+```cmd
+copy .env.example .env
+```
+
+Certifique-se de que a API Key configurada no backend corresponde à utilizada no frontend e no Bruno.
+
+Inicialize o servidor:
+
+```cmd
+npm run dev
+```
+
+O servidor estará disponível na porta 3000, conforme a configuração padrão do projeto.
+
+Para verificar seu funcionamento, acesse:
+
+```text
+http://localhost:3000/health
+```
+
+Mantenha o terminal do backend aberto durante a utilização do aplicativo.
+
+## 6. Instalação do frontend
+
+Abra um segundo terminal na pasta principal do projeto.
+
+Acesse a pasta do frontend:
+
+```cmd
+cd frontend
+```
+
+Instale as dependências:
+
+```cmd
+npm ci
+```
+
+Caso as dependências da versão web não estejam presentes, execute:
+
+```cmd
+npx expo install react-dom react-native-web @expo/metro-runtime
+```
+
+## 7. Executando o aplicativo no navegador
+
+Este é o método recomendado para executar o projeto em computadores escolares.
+
+Abra o arquivo:
+
+```text
+frontend/src/config.js
+```
+
+Configure o endereço da API:
+
+```javascript
+export const API_BASE_URL = "http://localhost:3000";
+```
+
+Mantenha a API Key correspondente à configuração do backend.
+
+No terminal do frontend, execute:
+
+```cmd
+npx expo start --web
+```
+
+O aplicativo deverá abrir no navegador.
+
+Caso seja necessário limpar o cache:
+
+```cmd
+npx expo start --web --clear
+```
+
+O backend deve permanecer em execução durante todo o uso do aplicativo.
+
+## 8. Executando o aplicativo no celular
+
+Para executar o projeto utilizando o Expo Go, o computador e o celular devem estar conectados a uma rede que permita a comunicação entre ambos.
+
+No Prompt de Comando, execute:
+
+```cmd
+ipconfig
+```
+
+Identifique o endereço IPv4 do computador e altere o arquivo `frontend/src/config.js`.
+
+Exemplo:
+
+```javascript
+export const API_BASE_URL = "http://192.168.0.9:3000";
+```
+
+O endereço acima é apenas um exemplo e deve ser substituído pelo IPv4 atual do computador.
+
+Inicialize o frontend:
+
+```cmd
+npx expo start --clear
+```
+
+Escaneie o QR Code utilizando uma versão do Expo Go compatível com o SDK 52.
+
+O túnel do Expo pode ser utilizado com:
+
+```cmd
+npx expo start --tunnel
+```
+
+Entretanto, esse túnel disponibiliza apenas o servidor de desenvolvimento do frontend, não a API do backend.
+
+Redes escolares podem impedir a comunicação entre dispositivos. Nesses casos, recomenda-se utilizar a versão web ou solicitar orientação ao responsável pela rede.
+
+## 9. Testando a API com o Bruno
+
+1. Abra o Bruno.
+2. Importe a coleção disponível na pasta `bruno` do projeto.
+3. Selecione o ambiente `Local`.
+4. Configure a variável `baseUrl` como `http://localhost:3000`.
+5. Confira a API Key.
+6. Execute as requisições desejadas.
+
+O backend precisa estar em execução.
+
+### Endpoints disponíveis
+
+| Método | Endpoint | Finalidade |
+|---|---|---|
+| GET | `/health` | Verificar o servidor |
+| GET | `/api/regions` | Listar regiões |
+| GET | `/api/regions/:name` | Consultar uma região |
+| GET | `/api/pokemon` | Listar os Pokémon |
+| GET | `/api/pokemon/:id` | Consultar um Pokémon |
+| GET | `/api/pokemon/:id/evolutions` | Consultar evoluções |
+| POST | `/api/roulette/spin` | Sortear um Pokémon |
+| GET | `/api/history` | Consultar histórico |
+| GET | `/api/collection` | Consultar coleção |
+| POST | `/api/collection` | Adicionar à coleção |
+| DELETE | `/api/collection/:pokemonId` | Remover da coleção |
+
+As rotas protegidas utilizam o cabeçalho `x-api-key`.
+
+## 10. Banco de dados
+
+O banco de dados está localizado em:
+
+```text
+backend/data/pokemon-roulette.sqlite
+```
+
+O SQLite possui as seguintes tabelas principais:
+
+- `regions`: regiões dos Pokémon.
+- `pokemon`: informações dos Pokémon iniciais.
+- `evolutions`: evoluções dos Pokémon.
+- `curiosities`: curiosidades.
+- `history`: histórico de sorteios.
+- `collection`: Pokémon salvos na coleção.
+
+O banco de dados pode ser visualizado utilizando a extensão SQLite Viewer no Visual Studio Code.
+
+Caso seja necessário preencher um banco de dados novo, execute os seguintes comandos dentro da pasta `backend`:
+
+```cmd
+node src/seed.js
+node src/seedInfo.js
+```
+
+Esses comandos não são necessários caso o banco fornecido já esteja preenchido.
+
+## 11. Geração do APK
+
+O projeto utiliza o EAS Build para realizar a compilação do aplicativo Android na nuvem.
+
+Dentro da pasta `frontend`, execute:
+
+```cmd
+npx eas-cli@latest login
+```
+
+O projeto já possui uma configuração EAS. Para gerar o APK utilizando o perfil `preview`, execute:
+
+```cmd
+npx eas-cli@latest build --platform android --profile preview
+```
+
+É necessário utilizar uma conta Expo com acesso ao projeto vinculado ou configurar um projeto EAS próprio.
+
+Após a conclusão da compilação, o APK ficará disponível na seção Builds do site do Expo.
+
+**Importante:** o APK contém apenas o frontend. O backend e o banco de dados permanecem separados. Para utilizar todas as funcionalidades no celular, é necessário configurar um endereço de API acessível pelo dispositivo antes da compilação.
+
+## 12. Estrutura do projeto
+
+```text
+pokemon-roulette/
+├── backend/
+│   ├── data/
+│   ├── public/
+│   │   └── images/
+│   ├── src/
+│   │   ├── data/
+│   │   │   ├── starters.js
+│   │   │   └── pokemonInfo.js
+│   │   ├── routes/
+│   │   │   └── api.js
+│   │   ├── db.js
+│   │   ├── seed.js
+│   │   ├── seedInfo.js
+│   │   └── server.js
+│   ├── package.json
+│   └── package-lock.json
+├── frontend/
+│   ├── assets/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── screens/
+│   │   ├── api.js
+│   │   ├── config.js
+│   │   └── styles.js
+│   ├── App.js
+│   ├── app.json
+│   ├── eas.json
+│   ├── package.json
+│   └── package-lock.json
+├── bruno/
+└── README.md
+```
+
+## 13. Resumo dos comandos
+
+### Primeira instalação
+
+Backend:
+
+```cmd
+cd backend
+npm ci
+```
+
+Frontend, em outro terminal aberto na pasta principal:
+
+```cmd
+cd frontend
+npm ci
+```
+
+### Inicialização
+
+Backend:
+
+```cmd
+npm run dev
+```
+
+Frontend no navegador:
+
+```cmd
+npx expo start --web
+```
+
+Frontend no celular:
+
+```cmd
+npx expo start --clear
+```
+
+### Encerramento
+
+Pressione `Ctrl + C` nos respectivos terminais.
+
+## 14. Distribuição do projeto
+
+Para reduzir o tamanho do projeto durante seu compartilhamento, as seguintes pastas podem ser removidas:
+
+- `backend/node_modules`
+- `frontend/node_modules`
+- `frontend/.expo`
+
+As dependências poderão ser reinstaladas utilizando `npm ci`.
+
+Não remova os arquivos `package.json`, `package-lock.json`, o banco de dados, as imagens ou os códigos-fonte.
+
+Não publique chaves privadas ou credenciais pessoais.
+
+## 15. Referências e créditos
+
+- Bulbapedia: https://bulbapedia.bulbagarden.net/
+- Node.js: https://nodejs.org/
+- Express: https://expressjs.com/
+- React Native: https://reactnative.dev/
+- Expo: https://expo.dev/
+- SQLite: https://www.sqlite.org/
+- Bruno: https://www.usebruno.com/
+
+A Bulbapedia foi utilizada como referência para o conteúdo relacionado aos Pokémon.
+
+O ChatGPT foi utilizado como ferramenta de auxílio na elaboração, organização, documentação e correção dos códigos.
+
+Pokémon Roulette é um projeto acadêmico, sem finalidade comercial e sem vínculo oficial com a Nintendo, Game Freak ou The Pokémon Company.

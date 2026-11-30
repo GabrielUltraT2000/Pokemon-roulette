@@ -1,0 +1,13 @@
+meta {
+  name: Histórico
+  type: http
+  seq: 5
+}
+get {
+  url: {{baseUrl}}/api/history?limit=30
+  body: none
+  auth: none
+}
+headers {
+  x-api-key: {{apiKey}}
+}

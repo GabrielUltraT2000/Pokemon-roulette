@@ -1,0 +1,17 @@
+meta {
+  name: Adicionar à coleção
+  type: http
+  seq: 6
+}
+post {
+  url: {{baseUrl}}/api/collection
+  body: json
+  auth: none
+}
+headers {
+  x-api-key: {{apiKey}}
+}
+
+body:json {
+  {"pokemonId": 25}
+}
